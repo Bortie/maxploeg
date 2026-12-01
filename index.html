@@ -4,63 +4,83 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Factorio Ratio Calculator</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="factorio.css">
 </head>
 <body>
 
-  <header>
-    <h1>Factorio Ratio Calculator</h1>
-    <p class="sub">Hoeveel machines heb je nodig? Kies een product en een productiesnelheid.</p>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <span class="gear" aria-hidden="true">⚙</span>
+        <div>
+          <h1>Ratio Calculator</h1>
+          <p>Factorio 2.0 · basisspel</p>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <main>
+  <main class="wrap">
 
-    <section class="panel controls">
-      <div class="field">
+    <section class="controls">
+      <div class="field wide">
         <label for="item">Product</label>
         <select id="item"></select>
       </div>
-
       <div class="field">
         <label for="rate">Aantal</label>
         <div class="inline">
           <input id="rate" type="number" min="0" step="any" value="60">
           <select id="unit">
-            <option value="60">per minuut</option>
-            <option value="1">per seconde</option>
+            <option value="60">/min</option>
+            <option value="1">/sec</option>
           </select>
         </div>
       </div>
-
       <div class="field">
         <label for="assembler">Assembler</label>
         <select id="assembler">
-          <option value="0.5">Assembling machine 1 (0,5×)</option>
-          <option value="0.75" selected>Assembling machine 2 (0,75×)</option>
-          <option value="1.25">Assembling machine 3 (1,25×)</option>
+          <option value="0.5">Assembler 1 · 0,5×</option>
+          <option value="0.75" selected>Assembler 2 · 0,75×</option>
+          <option value="1.25">Assembler 3 · 1,25×</option>
         </select>
       </div>
-
       <div class="field">
         <label for="furnace">Oven</label>
         <select id="furnace">
-          <option value="1">Stone furnace (1×)</option>
-          <option value="2" selected>Steel / electric furnace (2×)</option>
+          <option value="1">Stone furnace · 1×</option>
+          <option value="2" selected>Steel / electric · 2×</option>
         </select>
       </div>
-
       <div class="field">
-        <label for="belt">Lopende band</label>
+        <label for="belt">Band</label>
         <select id="belt">
-          <option value="15">Yellow belt (15/s)</option>
-          <option value="30" selected>Red belt (30/s)</option>
-          <option value="45">Blue belt (45/s)</option>
+          <option value="15">Yellow · 15/s</option>
+          <option value="30" selected>Red · 30/s</option>
+          <option value="45">Blue · 45/s</option>
         </select>
       </div>
     </section>
 
-    <section class="panel">
-      <h2>Productie</h2>
+    <section class="stats" id="stats"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Productieboom</h2>
+        <span class="hint">Beweeg over een blok om de stromen te zien</span>
+      </div>
+      <div class="graph-scroll">
+        <svg id="graph" role="img" aria-label="Productieboom"></svg>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Details</h2>
+      </div>
       <table>
         <thead>
           <tr>
@@ -68,39 +88,16 @@
             <th class="num">Per min</th>
             <th>Machine</th>
             <th class="num">Aantal</th>
-          </tr>
-        </thead>
-        <tbody id="production"></tbody>
-      </table>
-    </section>
-
-    <section class="panel">
-      <h2>Grondstoffen</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Grondstof</th>
-            <th class="num">Per min</th>
-            <th class="num">Mining drills</th>
             <th class="num">Banden</th>
           </tr>
         </thead>
-        <tbody id="raw"></tbody>
+        <tbody id="table"></tbody>
       </table>
-      <p class="note">Mining drills: electric mining drill zonder mining productivity of modules (30 erts/min per drill).</p>
-    </section>
-
-    <section class="panel">
-      <h2>Productieboom</h2>
-      <div id="tree" class="tree"></div>
+      <p class="note">Zonder modules, beacons of mining productivity. Electric mining drill = 30 erts/min. Plastic en sulfur komen uit olieverwerking en worden als externe input gerekend.</p>
     </section>
 
   </main>
 
-  <footer>
-    <p>Recepten gebaseerd op Factorio 2.0 (basisspel), zonder modules of beacons.</p>
-  </footer>
-
-  <script src="script.js"></script>
+  <script src="factorio.js"></script>
 </body>
 </html>
